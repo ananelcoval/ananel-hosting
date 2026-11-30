@@ -779,18 +779,20 @@ const STORES = {
                 ]
             },
             /* =========================
-               ВЕЛИКИЕ ТОРГИ 11.11
+               АУКЦИОН 11.11
             ========================= */
             {
                 id: "auction-2026",
-                name: "Великие торги 11.11",
+                name: "Аукцион 11.11",
                 folder: "2026-11-auction",
                 type: "auction",
                 season: "allSeason",
                 dates: ["2026-11-11", null],
                 packaging: { bag: "perModel", card: "perModel" },
                 available: false,
-                delivery: {},
+                delivery: {
+                    bag: "auction-bag-base",
+                },
                 models: [
                     {
                         file: "01-maple.png",
@@ -863,7 +865,9 @@ const STORES = {
 Можно даже не доставать часы из-под манжеты.`
                     }
                 ],
-                decor: []
+                decor: [
+                    { file: "auction-bag-base", name: "Пакет" },
+                ]
             }
         ]
     },
