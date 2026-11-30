@@ -791,7 +791,7 @@ const STORES = {
                 packaging: { bag: "perModel", card: "perModel" },
                 available: false,
                 delivery: {
-                    bag: "auction-bag-base",
+                    bag: "auction-bag-base.png",
                 },
                 models: [
                     {
@@ -866,7 +866,7 @@ const STORES = {
                     }
                 ],
                 decor: [
-                    { file: "auction-bag-base", name: "Пакет" },
+                    { file: "auction-bag-base.png", name: "Пакет" },
                 ]
             }
         ]
