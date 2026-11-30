@@ -777,6 +777,93 @@ const STORES = {
                     { file: "fair-fall-bag-base.png", name: "Пакет" },
                     { file: "fair-fall-preview.png", name: "Превью" }
                 ]
+            },
+            /* =========================
+               ВЕЛИКИЕ ТОРГИ 11.11
+            ========================= */
+            {
+                id: "auction-2026",
+                name: "Великие торги 11.11",
+                folder: "2026-11-auction",
+                type: "auction",
+                season: "allSeason",
+                dates: ["2026-11-11", null],
+                packaging: { bag: "perModel", card: "perModel" },
+                available: false,
+                delivery: {},
+                models: [
+                    {
+                        file: "01-maple.png",
+                        name: "Клён",
+                        type: "ботфорты",
+                        modelType: "overKneeBoots",
+                        features: ["highTop"],
+                        gender: "female",
+                        price: null,
+                        description: `Красивые листья нужно собирать.
+Куда потом девать — разберёмся.
+В этот раз обошлось без толстой книги: кленовые листья с тонкими прожилками
+вписаны прямо в крой ботфортов.
+На вопрос «зачем тебе ещё одни?» отвечаем: для коллекции.`
+                    },
+                    {
+                        file: "02-dawn.png",
+                        name: "Светает",
+                        type: "высокие сапоги на платформе",
+                        modelType: "kneeBoots",
+                        features: ["platform", "highTop"],
+                        gender: "female",
+                        price: null,
+                        description: `Мороз и солнце; день чудесный!
+А можно любоваться из-под одеяла?
+Сиреневая замша, россыпь кристаллов и золотистые снежинки
+повторяют цвета зимнего рассвета.
+Ради такой пары можно и передумать насчёт одеяла.`
+                    },
+                    {
+                        file: "03-whirlpool.png",
+                        name: "Омут",
+                        type: "босоножки на высокой платформе",
+                        modelType: "platformSandals",
+                        features: ["platform", "openToe", "openHeel"],
+                        gender: "female",
+                        price: null,
+                        description: `В тихом омуте черти водятся.
+И, судя по всему, неплохо одеваются.
+Чёрная кожа, золотая окантовка и кувшинки.
+Русалки такое на берегу без присмотра не оставили бы.`
+                    },
+                    {
+                        file: "04-vinyl.png",
+                        name: "Винил",
+                        type: "сапоги на массивной платформе",
+                        modelType: "kneeBoots",
+                        features: ["platform", "highTop", "chunkySole"],
+                        gender: "female",
+                        price: null,
+                        description: `Этот альбом надо слушать
+только на виниле.
+Чёрная кожа с тиснением
+в виде дорожек пластинки,
+бордовая строчка и крупные металлические молнии.
+Хороший вкус бывает слышно. Теперь ещё и видно.`
+                    },
+                    {
+                        file: "05-wordless.png",
+                        name: "Без слов",
+                        type: "кожаные оксфорды",
+                        modelType: "oxford",
+                        features: ["laceUp", "lowTop"],
+                        gender: "male",
+                        price: null,
+                        description: `«Вам как обычно?»
+Приятно, когда это спрашивают ещё до того, как вы представились.
+Чёрная полированная кожа, глубокие синие вставки
+и тиснение под рептилию. 
+Можно даже не доставать часы из-под манжеты.`
+                    }
+                ],
+                decor: []
             }
         ]
     },
