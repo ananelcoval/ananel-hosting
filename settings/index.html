@@ -1,1 +1,2010 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ananel Coval — Settings</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --green:#005500;
+    --pink:#D4007E;
+    --text:#171717;
+    --muted:#999;
+    --line:#dedade;
+    --paper:#f7f5f6;
+    --success:#28794a;
+    --error:#a83232;
+}
+
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background:var(--paper);
+    color:var(--text);
+    font-family:Montserrat,sans-serif;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button,input{
+    font:inherit;
+}
+
+.page{
+    min-height:100vh;
+    padding:24px;
+}
+
+.header{
+    padding:24px 30px;
+    border:3px solid var(--pink);
+    border-radius:18px;
+    background:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.logo{
+    margin:0;
+    color:var(--green);
+    font-size:28px;
+    font-weight:700;
+}
+
+.back{
+    color:var(--green);
+    font-size:12px;
+    font-weight:600;
+}
+
+.back:hover{
+    color:var(--pink);
+}
+
+.main{
+    max-width:1100px;
+    margin:0 auto;
+    padding:45px 0;
+}
+
+.eyebrow{
+    margin-bottom:10px;
+    color:var(--pink);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:3px;
+    text-transform:uppercase;
+}
+
+.page-title{
+    margin:0;
+    color:var(--green);
+    font-size:42px;
+    letter-spacing:-1.5px;
+}
+
+.page-sub{
+    margin:12px 0 30px;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+}
+
+.layout{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    gap:20px;
+    align-items:start;
+}
+
+.column{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.card{
+    padding:26px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    background:#fff;
+    min-width:0;
+}
+
+.card-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:22px;
+}
+
+.card h2{
+    margin:0;
+    color:var(--green);
+    font-size:19px;
+    font-weight:700;
+}
+
+.card-number{
+    color:#bbb;
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+.field{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-bottom:18px;
+}
+
+.field label{
+    font-size:11px;
+    font-weight:600;
+    color:#555;
+}
+
+.field input{
+    width:100%;
+    min-width:0;
+    padding:12px 14px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    background:#faf9fa;
+    color:var(--text);
+    font-size:13px;
+    outline:none;
+    transition:.2s;
+}
+
+.field input:focus{
+    border-color:var(--pink);
+    background:#fff;
+}
+
+.field input:disabled{
+    opacity:.65;
+}
+
+.field-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.token-wrap{
+    display:flex;
+    gap:8px;
+}
+
+.token-wrap input{
+    flex:1;
+}
+
+.token-toggle{
+    padding:0 12px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    background:#fff;
+    color:var(--green);
+    font-size:11px;
+    cursor:pointer;
+}
+
+.token-toggle:hover{
+    border-color:var(--pink);
+}
+
+.help{
+    margin:0;
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.7;
+}
+
+.check-row{
+    display:flex;
+    align-items:flex-start;
+    gap:9px;
+    margin:18px 0;
+    font-size:12px;
+    line-height:1.6;
+    color:#555;
+}
+
+.check-row input{
+    margin-top:3px;
+    accent-color:var(--green);
+}
+
+.button-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin-top:20px;
+}
+
+.btn{
+    padding:11px 16px;
+    border:1px solid transparent;
+    border-radius:9px;
+    font-size:11px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn-primary{
+    background:var(--green);
+    color:#fff;
+}
+
+.btn-primary:hover{
+    background:#003d00;
+}
+
+.btn-outline{
+    background:#fff;
+    color:var(--green);
+    border-color:var(--line);
+}
+
+.btn-outline:hover{
+    border-color:var(--green);
+}
+
+.btn-danger{
+    background:#fff;
+    color:var(--error);
+    border-color:#e6cece;
+}
+
+.btn-danger:hover{
+    background:#fff5f5;
+}
+
+.btn:disabled{
+    opacity:.4;
+    cursor:not-allowed;
+}
+
+.status{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 13px;
+    border-radius:9px;
+    background:#f5f3f4;
+    color:#888;
+    font-size:11px;
+    font-weight:600;
+}
+
+.status-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:currentColor;
+    flex-shrink:0;
+}
+
+.status.connected{
+    background:#edf6ef;
+    color:var(--success);
+}
+
+.status.error{
+    background:#fff0f0;
+    color:var(--error);
+}
+
+.info-list{
+    display:flex;
+    flex-direction:column;
+    margin-top:15px;
+}
+
+.info-row{
+    display:flex;
+    justify-content:space-between;
+    gap:15px;
+    padding:12px 0;
+    border-bottom:1px solid #eee9ec;
+    font-size:11px;
+}
+
+.info-row:last-child{
+    border-bottom:none;
+}
+
+.info-label{
+    color:var(--muted);
+}
+
+.info-value{
+    color:var(--text);
+    font-weight:600;
+    text-align:right;
+    overflow-wrap:anywhere;
+}
+
+.notice{
+    padding:14px;
+    margin-top:18px;
+    border:1px solid #e8dfe4;
+    border-left:3px solid var(--pink);
+    border-radius:8px;
+    background:#faf8f9;
+    color:#666;
+    font-size:11px;
+    line-height:1.8;
+}
+
+.test-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.test-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    padding:14px;
+    border:1px solid #eee9ec;
+    border-radius:10px;
+    background:#faf9fa;
+}
+
+.test-title{
+    font-size:12px;
+    font-weight:600;
+    color:var(--green);
+}
+
+.test-description{
+    margin-top:5px;
+    color:var(--muted);
+    font-size:10px;
+    line-height:1.6;
+}
+
+.test-item .btn{
+    flex-shrink:0;
+}
+
+.log{
+    min-height:100px;
+    max-height:300px;
+    overflow:auto;
+    padding:14px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#faf9fa;
+    font-family:monospace;
+    font-size:11px;
+    line-height:1.8;
+    overflow-wrap:anywhere;
+}
+
+.log-entry{
+    padding:5px 0;
+    border-bottom:1px solid #eee9ec;
+}
+
+.log-entry:last-child{
+    border-bottom:none;
+}
+
+.log-entry.success{
+    color:var(--success);
+}
+
+.log-entry.error{
+    color:var(--error);
+}
+
+.log-time{
+    color:#aaa;
+    margin-right:8px;
+}
+
+.footer{
+    display:flex;
+    justify-content:space-between;
+    color:#aaa;
+    font-size:11px;
+    padding:0 5px;
+}
+
+@media(max-width:850px){
+    .layout{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:600px){
+    .page{padding:12px}
+    .header{padding:18px}
+    .logo{font-size:21px}
+    .main{padding:30px 0}
+    .page-title{font-size:32px}
+    .card{padding:18px}
+    .field-grid{grid-template-columns:1fr}
+    .test-item{flex-wrap:wrap}
+    .footer{margin-top:20px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <!-- HEADER -->
+
+    <header class="header">
+        <h1 class="logo">Ananel Coval</h1>
+        <a class="back" href="../">← Workspace</a>
+    </header>
+
+    <main class="main">
+
+        <div class="eyebrow">Workspace / Settings</div>
+
+        <h1 class="page-title">Настройки.</h1>
+
+        <p class="page-sub">
+            Подключение GitHub и управление технической
+            инфраструктурой рабочего пространства.
+        </p>
+
+        <div class="layout">
+
+            <!-- LEFT COLUMN -->
+
+            <div class="column">
+
+                <!-- CONNECTION -->
+
+                <section class="card">
+
+                    <div class="card-heading">
+                        <h2>Подключение GitHub</h2>
+                        <span class="card-number">01 / CONNECTION</span>
+                    </div>
+
+                    <form id="connectionForm" autocomplete="off">
+
+                        <div class="field-grid">
+
+                            <div class="field">
+                                <label for="owner">
+                                    Владелец репозитория
+                                </label>
+
+                                <input
+                                    id="owner"
+                                    type="text"
+                                    placeholder="ananelcoval"
+                                    required
+                                    spellcheck="false"
+                                >
+                            </div>
+
+                            <div class="field">
+                                <label for="repository">
+                                    Репозиторий
+                                </label>
+
+                                <input
+                                    id="repository"
+                                    type="text"
+                                    placeholder="ananel-hosting"
+                                    required
+                                    spellcheck="false"
+                                >
+                            </div>
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="branch">Ветка</label>
+
+                            <input
+                                id="branch"
+                                type="text"
+                                placeholder="main"
+                                required
+                                spellcheck="false"
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label for="token">
+                                Personal Access Token
+                            </label>
+
+                            <div class="token-wrap">
+
+                                <input
+                                    id="token"
+                                    type="password"
+                                    placeholder="Вставьте токен GitHub"
+                                    autocomplete="off"
+                                    autocapitalize="off"
+                                    spellcheck="false"
+                                >
+
+                                <button
+                                    id="toggleToken"
+                                    class="token-toggle"
+                                    type="button"
+                                >
+                                    Показать
+                                </button>
+
+                            </div>
+
+                            <p class="help">
+                                Fine-grained token с разрешением
+                                Contents: Read and write.
+                                Токен не записывается в репозиторий.
+                            </p>
+
+                        </div>
+
+                        <label class="check-row">
+
+                            <input
+                                id="rememberToken"
+                                type="checkbox"
+                            >
+
+                            <span>
+                                Запомнить подключение на этом устройстве.
+                                <br>
+                                <small class="help">
+                                    Без этой настройки подключение
+                                    сохраняется только на время вкладки.
+                                </small>
+                            </span>
+
+                        </label>
+
+                        <div class="button-row">
+
+                            <button
+                                id="connectBtn"
+                                class="btn btn-primary"
+                                type="submit"
+                            >
+                                Подключить GitHub
+                            </button>
+
+                            <button
+                                id="verifyBtn"
+                                class="btn btn-outline"
+                                type="button"
+                                disabled
+                            >
+                                Проверить подключение
+                            </button>
+
+                            <button
+                                id="disconnectBtn"
+                                class="btn btn-danger"
+                                type="button"
+                                disabled
+                            >
+                                Отключить
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <div class="notice">
+                        Не публикуйте токен в исходном коде,
+                        не передавайте его другим пользователям
+                        и не показывайте на скриншотах.
+                        <br><br>
+                        Хранение токена в браузере не обеспечивает
+                        полной защиты. Постоянное сохранение
+                        рекомендуется только на доверенном устройстве.
+                    </div>
+
+                </section>
+
+                <!-- SYSTEM TESTS -->
+
+                <section class="card">
+
+                    <div class="card-heading">
+                        <h2>Диагностика</h2>
+                        <span class="card-number">02 / TESTS</span>
+                    </div>
+
+                    <div class="test-list">
+
+                        <div class="test-item">
+
+                            <div>
+                                <div class="test-title">
+                                    Чтение репозитория
+                                </div>
+
+                                <div class="test-description">
+                                    Проверка доступа к файлам
+                                    и структуре папок.
+                                </div>
+                            </div>
+
+                            <button
+                                id="testReadBtn"
+                                class="btn btn-outline"
+                                type="button"
+                                disabled
+                            >
+                                Проверить
+                            </button>
+
+                        </div>
+
+                        <div class="test-item">
+
+                            <div>
+                                <div class="test-title">
+                                    Создание JSON
+                                </div>
+
+                                <div class="test-description">
+                                    Создание тестового файла
+                                    в папке data/_test/.
+                                </div>
+                            </div>
+
+                            <button
+                                id="testCreateBtn"
+                                class="btn btn-outline"
+                                type="button"
+                                disabled
+                            >
+                                Создать
+                            </button>
+
+                        </div>
+
+                        <div class="test-item">
+
+                            <div>
+                                <div class="test-title">
+                                    Обновление JSON
+                                </div>
+
+                                <div class="test-description">
+                                    Изменение тестового файла
+                                    с проверкой его версии.
+                                </div>
+                            </div>
+
+                            <button
+                                id="testUpdateBtn"
+                                class="btn btn-outline"
+                                type="button"
+                                disabled
+                            >
+                                Обновить
+                            </button>
+
+                        </div>
+
+                        <div class="test-item">
+
+                            <div>
+                                <div class="test-title">
+                                    Загрузка изображения
+                                </div>
+
+                                <div class="test-description">
+                                    Тестовая загрузка фотографии
+                                    непосредственно с устройства.
+                                </div>
+                            </div>
+
+                            <input
+                                id="testImageInput"
+                                type="file"
+                                accept="image/png,image/jpeg,image/webp,image/gif,image/avif"
+                                hidden
+                            >
+
+                            <button
+                                id="testImageBtn"
+                                class="btn btn-outline"
+                                type="button"
+                                disabled
+                            >
+                                Загрузить
+                            </button>
+
+                        </div>
+
+                        <div class="test-item">
+
+                            <div>
+                                <div class="test-title">
+                                    Очистка тестовых файлов
+                                </div>
+
+                                <div class="test-description">
+                                    Удаление файлов, созданных
+                                    при диагностике.
+                                </div>
+                            </div>
+
+                            <button
+                                id="testCleanupBtn"
+                                class="btn btn-danger"
+                                type="button"
+                                disabled
+                            >
+                                Очистить
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="notice">
+                        Все операции записи и удаления
+                        в этом разделе выполняются только
+                        внутри папки <b>data/_test/</b>.
+                        Рабочие каталоги, заказы и изображения
+                        магазинов не изменяются.
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- RIGHT COLUMN -->
+
+            <div class="column">
+
+                <!-- CONNECTION STATUS -->
+
+                <section class="card">
+
+                    <div class="card-heading">
+                        <h2>Статус системы</h2>
+                        <span class="card-number">03 / STATUS</span>
+                    </div>
+
+                    <div id="connectionStatus" class="status">
+
+                        <span class="status-dot"></span>
+
+                        <span id="statusText">
+                            GitHub не подключён
+                        </span>
+
+                    </div>
+
+                    <div class="info-list">
+
+                        <div class="info-row">
+                            <span class="info-label">
+                                Репозиторий
+                            </span>
+                            <span
+                                id="statusRepository"
+                                class="info-value"
+                            >—</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="info-label">Ветка</span>
+                            <span
+                                id="statusBranch"
+                                class="info-value"
+                            >—</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="info-label">
+                                Режим хранения
+                            </span>
+                            <span
+                                id="statusStorage"
+                                class="info-value"
+                            >—</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="info-label">
+                                Последняя проверка
+                            </span>
+                            <span
+                                id="statusLastCheck"
+                                class="info-value"
+                            >—</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="info-label">
+                                Доступ на чтение
+                            </span>
+                            <span
+                                id="statusRead"
+                                class="info-value"
+                            >Не проверен</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="info-label">
+                                Доступ на запись
+                            </span>
+                            <span
+                                id="statusWrite"
+                                class="info-value"
+                            >Не проверен</span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- WORKSPACE INFORMATION -->
+
+                <section class="card">
+
+                    <div class="card-heading">
+                        <h2>Workspace</h2>
+                        <span class="card-number">04 / SYSTEM</span>
+                    </div>
+
+                    <div class="info-list">
+
+                        <div class="info-row">
+                            <span class="info-label">Версия</span>
+                            <span
+                                id="workspaceVersion"
+                                class="info-value"
+                            >—</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="info-label">Среда</span>
+                            <span
+                                id="workspaceEnvironment"
+                                class="info-value"
+                            >—</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="info-label">
+                                Магазины
+                            </span>
+                            <span
+                                id="workspaceStores"
+                                class="info-value"
+                            >—</span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="info-label">
+                                Хранилище данных
+                            </span>
+                            <span class="info-value">
+                                GitHub
+                            </span>
+                        </div>
+
+                        <div class="info-row">
+                            <span class="info-label">
+                                Формат новых баз
+                            </span>
+                            <span class="info-value">
+                                JSON
+                            </span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- ACTIVITY LOG -->
+
+                <section class="card">
+
+                    <div class="card-heading">
+                        <h2>Журнал операций</h2>
+                        <span class="card-number">05 / LOG</span>
+                    </div>
+
+                    <div
+                        id="activityLog"
+                        class="log"
+                        role="log"
+                        aria-live="polite"
+                    >
+                        <div class="log-entry">
+                            Ожидание подключения...
+                        </div>
+                    </div>
+
+                    <div class="button-row">
+
+                        <button
+                            id="copyLogBtn"
+                            class="btn btn-outline"
+                            type="button"
+                        >
+                            Копировать журнал
+                        </button>
+
+                        <button
+                            id="clearLogBtn"
+                            class="btn btn-outline"
+                            type="button"
+                        >
+                            Очистить журнал
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <span>ANANEL COVAL / WORKSPACE</span>
+        <span>2026</span>
+    </footer>
+
+</div>
+
+<script type="module">
+
+import { CONFIG } from "../core/config.js";
+
+import {
+    connectGitHub,
+    disconnectGitHub,
+    testConnection,
+    getConnection,
+    getConnectionStatus,
+    isConnected
+} from "../core/github-auth.js";
+
+import {
+    readJSON,
+    saveJSON,
+    fileExists,
+    listDirectory,
+    uploadImage,
+    deleteFile
+} from "../core/github-api.js";
+
+/* =========================================
+   INITIALIZATION
+========================================= */
+
+const $ = id => document.getElementById(id);
+
+const TEST_ROOT = CONFIG.paths.test;
+const TEST_JSON = `${TEST_ROOT}/connection-test.json`;
+
+let busy = false;
+let lastCheck = null;
+let readStatus = "Не проверен";
+let writeStatus = "Не проверен";
+let connectionError = false;
+
+const protectedButtons = [
+    "verifyBtn",
+    "disconnectBtn",
+    "testReadBtn",
+    "testCreateBtn",
+    "testUpdateBtn",
+    "testImageBtn",
+    "testCleanupBtn"
+];
+
+/* =========================================
+   LOG
+========================================= */
+
+function log(message, type = "") {
+
+    const entry = document.createElement("div");
+
+    entry.className = `log-entry ${type}`;
+
+    const time = document.createElement("span");
+
+    time.className = "log-time";
+
+    time.textContent = new Date().toLocaleTimeString(
+        "ru-RU"
+    );
+
+    const text = document.createElement("span");
+
+    text.textContent = String(message);
+
+    entry.append(time, text);
+
+    $("activityLog").appendChild(entry);
+
+    $("activityLog").scrollTop =
+        $("activityLog").scrollHeight;
+
+}
+
+/* =========================================
+   STATUS
+========================================= */
+
+function refreshStatus() {
+
+    const status = getConnectionStatus();
+
+    $("connectionStatus").className =
+        "status" +
+        (connectionError
+            ? " error"
+            : status.connected
+                ? " connected"
+                : "");
+
+    $("statusText").textContent =
+        connectionError
+            ? "Ошибка подключения"
+            : status.connected
+                ? "GitHub подключён"
+                : "GitHub не подключён";
+
+    $("statusRepository").textContent =
+        status.connected
+            ? `${status.owner}/${status.repository}`
+            : "—";
+
+    $("statusBranch").textContent =
+        status.connected
+            ? status.branch
+            : "—";
+
+    $("statusStorage").textContent =
+        status.connected
+            ? status.remembered
+                ? "Постоянное"
+                : "Текущая сессия"
+            : "—";
+
+    $("statusLastCheck").textContent =
+        lastCheck
+            ? lastCheck.toLocaleString("ru-RU")
+            : "—";
+
+    $("statusRead").textContent = readStatus;
+    $("statusWrite").textContent = writeStatus;
+
+    protectedButtons.forEach(id => {
+
+        $(id).disabled =
+            busy || !status.connected;
+
+    });
+
+    $("connectBtn").disabled = busy;
+
+    [
+        "owner",
+        "repository",
+        "branch",
+        "token",
+        "rememberToken",
+        "toggleToken"
+    ].forEach(id => {
+
+        $(id).disabled = busy;
+
+    });
+
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+function fillConnectionForm() {
+
+    const status = getConnectionStatus();
+
+    $("owner").value = status.owner;
+
+    $("repository").value = status.repository;
+
+    $("branch").value = status.branch;
+
+    $("rememberToken").checked =
+        status.connected
+            ? status.remembered
+            : CONFIG.security.rememberTokenByDefault;
+
+    $("token").value = "";
+
+    $("token").type = "password";
+
+    $("toggleToken").textContent = "Показать";
+
+    $("token").placeholder =
+        status.connected
+            ? "Токен уже подключён"
+            : "Вставьте токен GitHub";
+
+}
+
+function resetDiagnostics() {
+
+    lastCheck = null;
+
+    readStatus = "Не проверен";
+
+    writeStatus = "Не проверен";
+
+    connectionError = false;
+
+}
+
+/* =========================================
+   OPERATION WRAPPER
+========================================= */
+
+async function runOperation(
+    title,
+    operation,
+    onError = null
+) {
+
+    if (busy) return;
+
+    busy = true;
+
+    refreshStatus();
+
+    log(title + "...");
+
+    try {
+
+        await operation();
+
+    } catch (error) {
+
+        log(
+            error.message || "Неизвестная ошибка.",
+            "error"
+        );
+
+        if (error.status === 401) {
+
+            connectionError = true;
+
+        }
+
+        if (onError) {
+
+            onError(error);
+
+        }
+
+    } finally {
+
+        busy = false;
+
+        refreshStatus();
+
+    }
+
+}
+
+/* =========================================
+   TOKEN VISIBILITY
+========================================= */
+
+$("toggleToken").addEventListener("click", () => {
+
+    const input = $("token");
+
+    const visible = input.type === "text";
+
+    input.type = visible
+        ? "password"
+        : "text";
+
+    $("toggleToken").textContent =
+        visible
+            ? "Показать"
+            : "Скрыть";
+
+});
+
+/* =========================================
+   CONNECT
+========================================= */
+
+$("connectionForm").addEventListener(
+    "submit",
+    async event => {
+
+        event.preventDefault();
+
+        const existing = getConnection();
+
+        const owner = $("owner").value.trim();
+
+        const repository =
+            $("repository").value.trim();
+
+        const branch = $("branch").value.trim();
+
+        const sameRepository =
+            existing &&
+            existing.owner === owner &&
+            existing.repository === repository;
+
+        const token =
+            $("token").value.trim() ||
+            (sameRepository
+                ? existing.token
+                : "");
+
+        const data = {
+            owner,
+            repository,
+            branch,
+            token
+        };
+
+        await runOperation(
+
+            "Подключение GitHub",
+
+            async () => {
+
+                const result = await connectGitHub(
+
+                    data,
+
+                    $("rememberToken").checked
+
+                );
+
+                resetDiagnostics();
+
+                lastCheck = new Date();
+
+                fillConnectionForm();
+
+                log(
+                    `Подключён ${result.fullName}`,
+                    "success"
+                );
+
+                log(`Ветка: ${result.branch}`);
+
+                if (!result.persisted) {
+
+                    log(
+                        "Браузер не разрешил сохранить подключение."
+                    );
+
+                }
+
+                log(
+                    "Для подтверждения записи запустите тест JSON."
+                );
+
+            },
+
+            () => {
+
+                connectionError = true;
+
+            }
+
+        );
+
+    }
+);
+
+/* =========================================
+   VERIFY CONNECTION
+========================================= */
+
+$("verifyBtn").addEventListener(
+    "click",
+    async () => {
+
+        await runOperation(
+
+            "Проверка подключения",
+
+            async () => {
+
+                const connection = getConnection();
+
+                const result =
+                    await testConnection(connection);
+
+                lastCheck = new Date();
+
+                connectionError = false;
+
+                log(
+                    `${result.fullName}: подключение активно.`,
+                    "success"
+                );
+
+            },
+
+            () => {
+
+                connectionError = true;
+
+            }
+
+        );
+
+    }
+);
+
+/* =========================================
+   DISCONNECT
+========================================= */
+
+$("disconnectBtn").addEventListener(
+    "click",
+    () => {
+
+        if (busy) return;
+
+        disconnectGitHub();
+
+        resetDiagnostics();
+
+        fillConnectionForm();
+
+        refreshStatus();
+
+        log("GitHub отключён.");
+
+    }
+);
+
+/* =========================================
+   TEST 1 — READ
+========================================= */
+
+$("testReadBtn").addEventListener(
+    "click",
+    async () => {
+
+        await runOperation(
+
+            "Проверка чтения",
+
+            async () => {
+
+                const files = await listDirectory();
+
+                readStatus = "Подтверждён";
+
+                lastCheck = new Date();
+
+                log(
+                    `Получено объектов: ${files.length}`,
+                    "success"
+                );
+
+                log(
+                    files.map(item => item.name).join(", ")
+                );
+
+            },
+
+            () => {
+
+                readStatus = "Ошибка";
+
+            }
+
+        );
+
+    }
+);
+
+/* =========================================
+   TEST 2 — CREATE JSON
+========================================= */
+
+$("testCreateBtn").addEventListener(
+    "click",
+    async () => {
+
+        await runOperation(
+
+            "Создание тестового JSON",
+
+            async () => {
+
+                if (await fileExists(TEST_JSON)) {
+
+                    log(
+                        "Тестовый файл уже существует. Используйте «Обновить»."
+                    );
+
+                    return;
+
+                }
+
+                const data = {
+
+                    workspace: CONFIG.workspace.name,
+
+                    version: CONFIG.workspace.version,
+
+                    test: true,
+
+                    createdAt: new Date().toISOString(),
+
+                    updatedAt: null,
+
+                    updates: 0,
+
+                    message: "Проверка записи Workspace"
+
+                };
+
+                const result = await saveJSON(
+
+                    TEST_JSON,
+
+                    data,
+
+                    {
+                        message: "Workspace: create connection test"
+                    }
+
+                );
+
+                const verification =
+                    await readJSON(TEST_JSON);
+
+                if (
+                    verification.sha !== result.sha ||
+                    verification.data.test !== true
+                ) {
+
+                    throw new Error(
+                        "Файл создан, но проверка содержимого не пройдена."
+                    );
+
+                }
+
+                readStatus = "Подтверждён";
+
+                writeStatus = "Подтверждён";
+
+                lastCheck = new Date();
+
+                log(
+                    `Файл создан: ${result.path}`,
+                    "success"
+                );
+
+                log(`Commit: ${result.commitSha}`);
+
+                log(
+                    "Повторное чтение JSON успешно.",
+                    "success"
+                );
+
+            },
+
+            () => {
+
+                writeStatus = "Ошибка";
+
+            }
+
+        );
+
+    }
+);
+
+/* =========================================
+   TEST 3 — UPDATE JSON
+========================================= */
+
+$("testUpdateBtn").addEventListener(
+    "click",
+    async () => {
+
+        await runOperation(
+
+            "Обновление тестового JSON",
+
+            async () => {
+
+                if (!(await fileExists(TEST_JSON))) {
+
+                    log(
+                        "Сначала создайте тестовый JSON."
+                    );
+
+                    return;
+
+                }
+
+                const current =
+                    await readJSON(TEST_JSON);
+
+                if (current.data.test !== true) {
+
+                    throw new Error(
+                        "Файл не распознан как тестовый."
+                    );
+
+                }
+
+                const updated = {
+
+                    ...current.data,
+
+                    updatedAt: new Date().toISOString(),
+
+                    updates:
+                        Number(current.data.updates || 0) + 1
+
+                };
+
+                const result = await saveJSON(
+
+                    TEST_JSON,
+
+                    updated,
+
+                    {
+
+                        sha: current.sha,
+
+                        message: "Workspace: update connection test"
+
+                    }
+
+                );
+
+                const verification =
+                    await readJSON(TEST_JSON);
+
+                if (
+                    verification.sha !== result.sha ||
+                    verification.data.updates !== updated.updates
+                ) {
+
+                    throw new Error(
+                        "Проверка обновлённого файла не пройдена."
+                    );
+
+                }
+
+                readStatus = "Подтверждён";
+
+                writeStatus = "Подтверждён";
+
+                lastCheck = new Date();
+
+                log(
+                    "JSON успешно обновлён.",
+                    "success"
+                );
+
+                log(`Старая версия: ${current.sha}`);
+
+                log(`Новая версия: ${result.sha}`);
+
+                log(
+                    `Количество обновлений: ${updated.updates}`
+                );
+
+            },
+
+            () => {
+
+                writeStatus = "Ошибка";
+
+            }
+
+        );
+
+    }
+);
+
+/* =========================================
+   TEST 4 — IMAGE UPLOAD
+========================================= */
+
+$("testImageBtn").addEventListener(
+    "click",
+    () => {
+
+        if (!busy && isConnected()) {
+
+            $("testImageInput").click();
+
+        }
+
+    }
+);
+
+$("testImageInput").addEventListener(
+    "change",
+    async event => {
+
+        const file = event.target.files[0];
+
+        event.target.value = "";
+
+        if (!file) return;
+
+        await runOperation(
+
+            "Загрузка тестового изображения",
+
+            async () => {
+
+                const extensions = {
+
+                    "image/png": "png",
+
+                    "image/jpeg": "jpg",
+
+                    "image/webp": "webp",
+
+                    "image/gif": "gif",
+
+                    "image/avif": "avif"
+
+                };
+
+                const extension = extensions[file.type];
+
+                if (!extension) {
+
+                    throw new Error(
+                        "Неподдерживаемый формат изображения."
+                    );
+
+                }
+
+                const uniqueId = crypto.randomUUID();
+
+                const path =
+                    `${TEST_ROOT}/test-image-${uniqueId}.${extension}`;
+
+                const result = await uploadImage(
+
+                    path,
+
+                    file,
+
+                    {
+
+                        message: "Workspace: test image upload"
+
+                    }
+
+                );
+
+                const files =
+                    await listDirectory(TEST_ROOT);
+
+                const uploaded = files.find(
+                    item =>
+                        item.path === result.path &&
+                        item.sha === result.sha &&
+                        item.size === file.size
+                );
+
+                if (!uploaded) {
+
+                    throw new Error(
+                        "Изображение загружено, но проверка файла не пройдена."
+                    );
+
+                }
+
+                writeStatus = "Подтверждён";
+
+                lastCheck = new Date();
+
+                log(
+                    "Изображение успешно загружено.",
+                    "success"
+                );
+
+                log(`Файл: ${result.path}`);
+
+                log(
+                    `Размер: ${(file.size / 1024).toFixed(1)} КБ`
+                );
+
+                log(`Commit: ${result.commitSha}`);
+
+            },
+
+            () => {
+
+                writeStatus = "Ошибка";
+
+            }
+
+        );
+
+    }
+);
+
+/* =========================================
+   TEST 5 — CLEANUP
+========================================= */
+
+$("testCleanupBtn").addEventListener(
+    "click",
+    async () => {
+
+        if (busy) return;
+
+        const confirmed = window.confirm(
+
+            "Удалить тестовые файлы Workspace из data/_test/?"
+
+        );
+
+        if (!confirmed) return;
+
+        await runOperation(
+
+            "Очистка тестовых файлов",
+
+            async () => {
+
+                let files;
+
+                try {
+
+                    files = await listDirectory(TEST_ROOT);
+
+                } catch (error) {
+
+                    if (error.status === 404) {
+
+                        log("Тестовых файлов нет.");
+
+                        return;
+
+                    }
+
+                    throw error;
+
+                }
+
+                const testFiles = files.filter(item =>
+
+                    item.type === "file" &&
+
+                    item.path.startsWith(`${TEST_ROOT}/`) &&
+
+                    (
+
+                        item.path === TEST_JSON ||
+
+                        /^test-image-[0-9a-f-]{36}\.(png|jpg|webp|gif|avif)$/i
+                            .test(item.name)
+
+                    )
+
+                );
+
+                if (!testFiles.length) {
+
+                    log("Тестовых файлов нет.");
+
+                    return;
+
+                }
+
+                for (const file of testFiles) {
+
+                    await deleteFile(
+
+                        file.path,
+
+                        {
+
+                            sha: file.sha,
+
+                            confirmed: true,
+
+                            message: `Workspace: cleanup ${file.name}`
+
+                        }
+
+                    );
+
+                    log(
+                        `Удалён: ${file.name}`,
+                        "success"
+                    );
+
+                }
+
+                lastCheck = new Date();
+
+                log(
+                    `Очистка завершена. Удалено: ${testFiles.length}`,
+                    "success"
+                );
+
+            }
+
+        );
+
+    }
+);
+
+/* =========================================
+   LOG CONTROLS
+========================================= */
+
+$("clearLogBtn").addEventListener(
+    "click",
+    () => {
+
+        $("activityLog").replaceChildren();
+
+        log("Журнал очищен.");
+
+    }
+);
+
+$("copyLogBtn").addEventListener(
+    "click",
+    async () => {
+
+        try {
+
+            await navigator.clipboard.writeText(
+
+                $("activityLog").innerText
+
+            );
+
+            log(
+                "Журнал скопирован.",
+                "success"
+            );
+
+        } catch {
+
+            log(
+                "Не удалось скопировать журнал.",
+                "error"
+            );
+
+        }
+
+    }
+);
+
+/* =========================================
+   WORKSPACE INFORMATION
+========================================= */
+
+function fillWorkspaceInformation() {
+
+    $("workspaceVersion").textContent =
+        CONFIG.workspace.version;
+
+    $("workspaceEnvironment").textContent =
+        CONFIG.workspace.environment;
+
+    $("workspaceStores").textContent =
+        Object.values(CONFIG.stores)
+
+            .filter(store => store.enabled)
+
+            .map(store => store.name)
+
+            .join(", ");
+
+}
+
+/* =========================================
+   STORAGE SYNCHRONIZATION
+========================================= */
+
+window.addEventListener("storage", event => {
+
+    if (
+        event.key === "ananel.workspace.github.v1" ||
+        event.key === null
+    ) {
+
+        resetDiagnostics();
+
+        fillConnectionForm();
+
+        refreshStatus();
+
+    }
+
+});
+
+/* =========================================
+   START
+========================================= */
+
+fillWorkspaceInformation();
+
+fillConnectionForm();
+
+refreshStatus();
+
+$("activityLog").replaceChildren();
+
+log(
+    `Workspace ${CONFIG.workspace.version} запущен.`
+);
+
+if (isConnected()) {
+
+    log(
+        "Локальное подключение восстановлено. Проверьте его актуальность."
+    );
+
+} else {
+
+    log("Ожидание подключения GitHub.");
+
+}
+
+</script>
+
+</body>
+</html>
